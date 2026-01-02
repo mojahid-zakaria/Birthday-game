@@ -1,0 +1,204 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+canvas {
+    background-color: #000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    border: 2px solid #333;
+    display: block;
+    /* Ensure it respects display: none if needed, but we overlay UI on top */
+}
+
+#uiLayer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    text-align: center;
+    z-index: 10;
+}
+
+#uiLayer.hidden {
+    display: none;
+}
+
+#gameOverScreen.hidden {
+    display: none;
+}
+
+button {
+    background: #007acc;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #005f9e;
+}
+
+.control-group {
+    margin: 10px 0;
+}
+
+select {
+    padding: 5px;
+    font-size: 16px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 3px;
+}
+
+#settingsLayer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    text-align: center;
+    z-index: 20;
+    min-width: 300px;
+}
+
+#settingsLayer.hidden {
+    display: none;
+}
+
+.keybind-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+    font-size: 18px;
+}
+
+.keybind-btn {
+    background: #444;
+    font-size: 14px;
+    padding: 5px 10px;
+    min-width: 100px;
+}
+
+.keybind-btn.listening {
+    background: #e67e22;
+    border: 1px solid #d35400;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* TOUCH CONTROLS */
+#touchLayer {
+    display: none;
+    /* Hidden on desktop */
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 100;
+    pointer-events: none;
+    /* Let clicks pass through empty space */
+}
+
+.touch-btn {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.touch-btn:active {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0.95);
+}
+
+#dpad {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dpad-row {
+    display: flex;
+    gap: 60px;
+    /* Space for Up/Down buttons in between */
+}
+
+#btnUp {
+    margin-bottom: -15px;
+}
+
+#btnDown {
+    margin-top: -15px;
+}
+
+#actionButtons {
+    position: absolute;
+    right: 20px;
+    bottom: 40px;
+}
+
+#btnShoot {
+    width: 80px;
+    height: 80px;
+    background: rgba(231, 76, 60, 0.4);
+    border-color: rgba(231, 76, 60, 0.8);
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Show touch controls on small screens or touch devices */
+@media (max-width: 1024px) {
+    #touchLayer {
+        display: block;
+    }
+}
+
+```

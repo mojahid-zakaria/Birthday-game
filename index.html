@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Boss Rush</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="uiLayer">
+        <h1>Birthday Boss Rush</h1>
+        <div id="controls">
+            <div class="control-group">
+                <label>Difficulty:</label>
+                <select id="difficultySelect">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Mode:</label>
+                <select id="modeSelect">
+                    <option value="story" selected>Story</option>
+                    <option value="survival">Survival</option>
+                </select>
+            </div>
+            <button id="startButton">Start Game</button>
+            <button id="settingsButton">Settings</button>
+        </div>
+        <div id="gameOverScreen" class="hidden">
+            <h2 id="gameOverTitle">GAME OVER</h2>
+            <p id="gameOverScore">Score: 0</p>
+            <button id="restartButton">Main Menu</button>
+        </div>
+        <div id="settingsLayer" class="hidden">
+            <h2>Settings</h2>
+            <div class="control-group">
+                <label>Master Volume: <span id="volumeValue">50%</span></label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+
+            <h3>Controls</h3>
+            <div class="keybind-row">
+                <span>Move Up:</span> <button class="keybind-btn" data-action="up">ArrowUp</button>
+            </div>
+            <div class="keybind-row">
+                <span>Move Down:</span> <button class="keybind-btn" data-action="down">ArrowDown</button>
+            </div>
+            <div class="keybind-row">
+                <span>Move Left:</span> <button class="keybind-btn" data-action="left">ArrowLeft</button>
+            </div>
+            <div class="keybind-row">
+                <span>Move Right:</span> <button class="keybind-btn" data-action="right">ArrowRight</button>
+            </div>
+            <div class="keybind-row">
+                <span>Shoot:</span> <button class="keybind-btn" data-action="shoot">Space</button>
+            </div>
+
+            <button id="closeSettingsButton">Back</button>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="touchLayer">
+            <div id="dpad">
+                <button class="touch-btn" id="btnUp" data-action="up">▲</button>
+                <div class="dpad-row">
+                    <button class="touch-btn" id="btnLeft" data-action="left">◀</button>
+                    <button class="touch-btn" id="btnRight" data-action="right">▶</button>
+                </div>
+                <button class="touch-btn" id="btnDown" data-action="down">▼</button>
+            </div>
+            <div id="actionButtons">
+                <button class="touch-btn" id="btnShoot" data-action="shoot">⬤</button>
+            </div>
+        </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Game Scripts -->
+    <!-- We will uncomment these as we implement them to avoid load errors -->
+    <script src="js/InputHandler.js"></script>
+    <script src="js/SoundManager.js"></script>
+    <script src="js/Entity.js"></script>
+    <script src="js/Particle.js"></script>
+    <script src="js/Projectile.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Enemy.js"></script>
+    <script src="js/Boss.js"></script>
+    <script src="js/StageManager.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
